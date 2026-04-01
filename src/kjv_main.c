@@ -31,6 +31,7 @@ usage = "usage: kjv [flags] [reference...]\n"
     "  -p      output to less with chapter grouping, spacing, indentation,\n"
     "          and line wrapping\n"
     "          (default when output is a TTY)\n"
+    "  -T      text only (output verse text without reference)\n"
     "  -l      list books\n"
     "  -h      show help\n"
     "\n"
@@ -62,6 +63,7 @@ main(int argc, char *argv[])
     kjv_config config = {
         .highlighting = is_atty,
         .pretty = is_atty,
+        .text_only = false,
 
         .maximum_line_length = 80,
 
@@ -73,7 +75,7 @@ main(int argc, char *argv[])
     bool list_books = false;
 
     opterr = 0;
-    for (int opt; (opt = getopt(argc, argv, "A:B:CeplWh")) != -1; ) {
+    for (int opt; (opt = getopt(argc, argv, "A:B:CeplWhT")) != -1; ) {
         char *endptr;
         switch (opt) {
         case 'A':
@@ -98,6 +100,9 @@ main(int argc, char *argv[])
             break;
         case 'p':
             config.pretty = true;
+            break;
+        case 'T':
+            config.text_only = true;
             break;
         case 'l':
             list_books = true;

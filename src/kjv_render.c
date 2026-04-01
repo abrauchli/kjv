@@ -62,7 +62,9 @@ kjv_output(const kjv_ref *ref, FILE *f, const kjv_config *config)
         kjv_verse *verse = &kjv_verses[verse_id];
         kjv_book *book = &kjv_books[verse->book - 1];
 
-        if (config->pretty) {
+        if (config->text_only) {
+            fprintf(f, "%s\n", verse->text);
+        } else if (config->pretty) {
             if (last_printed == NULL || verse->book != last_printed->book) {
                 if (last_printed != NULL) {
                     fprintf(f, "\n");
