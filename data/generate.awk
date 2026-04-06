@@ -17,7 +17,10 @@ BEGIN {
 }
 
 {
-    printf("    {%d, %d, %d, \"%s\"},\n", $3, $4, $5, $6)
+    text = $6
+    gsub(/\\/, "\\\\", text)
+    gsub(/"/, "\\\"", text)
+    printf("    {%d, %d, %d, \"%s\"},\n", $3, $4, $5, text)
     if (!($3 in book_names)) {
         book_names[$3] = $1
         book_abbrs[$3] = $2
