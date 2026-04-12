@@ -1,3 +1,7 @@
 /kjv
+/web
+/asv
 *.o
 /data/kjv_data.c
+/data/web_data.c
+/data/asv_data.c
