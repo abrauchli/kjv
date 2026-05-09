@@ -1,7 +1,21 @@
+*.o
+# Compiled per-translation binaries (built locally).
 /kjv
 /web
 /asv
-*.o
-/data/kjv_data.c
-/data/web_data.c
-/data/asv_data.c
+/rv1909
+/rv1865
+/luther
+/elb1905
+/menge
+/lsg
+/darby
+/crampon
+/blivre
+/blivretr
+/diodati
+/riveduta
+# Generated C from TSV.
+/data/*_data.c
+# Python bytecode cache from translation_to_tsv.py / asv2tsv.py.
+__pycache__/
